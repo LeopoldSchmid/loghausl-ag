@@ -1,0 +1,175 @@
+<div class="px-4 py-6 pb-24">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-2xl font-black mb-1">Workout</h1>
+      <p class="text-sm text-gray-600">
+        <%= @workout_log.performed_on.strftime("%d.%m.%Y") %>
+        <% if @workout_log.started_at %>
+          • <%= @workout_log.started_at.strftime("%H:%M") %>
+        <% end %>
+      </p>
+    </div>
+    <% unless @workout_log.finished_at %>
+      <%= button_to finish_workout_log_path(@workout_log), method: :post, class: "btn btn-success btn-sm" do %>
+        ✓ Beenden
+      <% end %>
+    <% else %>
+      <span class="badge-success">Abgeschlossen</span>
+    <% end %>
+  </div>
+
+  <!-- Planned Workout (if exists) -->
+  <% if @workout_log.planned_workout %>
+    <div class="card mb-6 bg-blue-50 border-blue-200">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold text-blue-900"><%= @workout_log.planned_workout.name %></h2>
+        <span class="text-xs text-blue-600">Woche <%= @workout_log.planned_workout.week_number %>, Tag <%= @workout_log.planned_workout.day_number %></span>
+      </div>
+      
+      <% @workout_log.planned_workout.planned_sets.group_by(&:exercise).each do |exercise, sets| %>
+        <div class="mb-4 last:mb-0">
+          <h3 class="font-bold text-gray-900 mb-2"><%= exercise.name %></h3>
+          <div class="space-y-2">
+            <% sets.each_with_index do |planned_set, index| %>
+              <% logged_set = @workout_log.logged_sets.find_by(exercise: exercise, set_number: index + 1) %>
+              <div class="flex items-center gap-3 p-3 bg-white rounded-lg border <%= logged_set ? 'border-green-300 bg-green-50' : 'border-gray-200' %>">
+                <div class="flex-1">
+                  <span class="text-sm font-mono">
+                    Set <%= index + 1 %>: 
+                    <% if planned_set.percentage %>
+                      <%= planned_set.percentage %>%
+                    <% elsif planned_set.weight %>
+                      <%= planned_set.weight %>kg
+                    <% end %>
+                    × <%= planned_set.reps %><%= '+' if planned_set.amrap %>
+                  </span>
+                </div>
+                
+                <% if logged_set %>
+                  <div class="text-sm font-bold text-green-700">
+                    ✓ <%= logged_set.weight %>kg × <%= logged_set.reps %>
+                  </div>
+                  <%= button_to workout_log_logged_set_path(@workout_log, logged_set), method: :delete, class: "text-red-500 hover:text-red-700 text-xs", data: { confirm: 'Set löschen?' } do %>
+                    ✕
+                  <% end %>
+                <% else %>
+                  <%= form_with model: [@workout_log, LoggedSet.new], local: true, class: "inline" do |f| %>
+                    <%= f.hidden_field :exercise_id, value: exercise.id %>
+                    <%= f.hidden_field :set_number, value: index + 1 %>
+                    <%= f.hidden_field :weight, value: planned_set.weight || 0 %>
+                    <%= f.hidden_field :reps, value: planned_set.reps %>
+                    <%= f.button "Log", type: "submit", class: "btn btn-primary btn-sm" %>
+                  <% end %>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <!-- Logged Sets Summary -->
+  <% if @workout_log.logged_sets.any? %>
+    <div class="card mb-6">
+      <h2 class="text-lg font-bold mb-3">Geloggte Sets</h2>
+      <% @workout_log.logged_sets.group_by(&:exercise).each do |exercise, sets| %>
+        <div class="mb-4 last:mb-0">
+          <h3 class="font-bold text-gray-900 mb-2"><%= exercise.name %></h3>
+          <div class="space-y-1">
+            <% sets.each do |set| %>
+              <div class="flex items-center justify-between text-sm p-2 bg-gray-50 rounded">
+                <span class="font-mono">Set <%= set.set_number %>: <%= set.weight %>kg × <%= set.reps %></span>
+                <%= button_to workout_log_logged_set_path(@workout_log, set), method: :delete, class: "text-red-500 hover:text-red-700 text-xs", data: { confirm: 'Löschen?' } do %>
+                  ✕
+                <% end %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <!-- Manual Logging (Collapsed by default if planned workout exists) -->
+  <% unless @workout_log.finished_at %>
+    <details <%= 'open' unless @workout_log.planned_workout %> class="card mb-6">
+      <summary class="cursor-pointer font-bold text-lg mb-4 list-none">
+        <span class="inline-flex items-center">
+          <svg class="w-5 h-5 mr-2 transform transition-transform" style="transition: transform 0.2s">
+            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+          </svg>
+          ➕ Manuell loggen
+        </span>
+      </summary>
+      
+      <%= form_with model: [@workout_log, @new_set], local: true, class: "space-y-4 mt-4" do |f| %>
+        <!-- Exercise Selection -->
+        <div>
+          <label class="block text-sm font-medium mb-2 text-gray-700">Übung</label>
+          <%= f.collection_select :exercise_id, @exercises, :id, :name, 
+              { prompt: "Übung wählen..." }, 
+              { class: "input w-full" } %>
+        </div>
+
+        <!-- Weight & Reps in one row -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-2 text-gray-700">Gewicht (kg)</label>
+            <%= f.number_field :weight, 
+                step: 0.5, 
+                class: "input w-full text-center text-2xl font-bold",
+                value: @new_set.weight || 20 %>
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-2 text-gray-700">Wiederholungen</label>
+            <%= f.number_field :reps, 
+                class: "input w-full text-center text-2xl font-bold",
+                value: @new_set.reps || 5 %>
+          </div>
+        </div>
+
+        <%= f.button "Set loggen", type: "submit", class: "btn btn-primary w-full" %>
+      <% end %>
+    </details>
+
+    <!-- Speech Input (Collapsed) -->
+    <details class="card" data-controller="speech" data-speech-workout-log-id-value="<%= @workout_log.id %>">
+      <summary class="cursor-pointer font-bold text-lg mb-4 list-none">
+        <span class="inline-flex items-center">
+          <svg class="w-5 h-5 mr-2 transform transition-transform" style="transition: transform 0.2s">
+            <path fill="currentColor" d="M7 10l5 5 5-5z"/>
+          </svg>
+          🎤 Spracheingabe
+        </span>
+      </summary>
+      
+      <div class="mt-4">
+        <button type="button" 
+                data-speech-target="button" 
+                data-action="click->speech#toggle"
+                class="btn bg-blue-500 hover:bg-blue-600 text-white w-full mb-3">
+          🎤 Aufnahme starten
+        </button>
+
+        <div data-speech-target="status" class="hidden text-center text-sm text-blue-600 mb-2">
+          Höre zu...
+        </div>
+
+        <textarea data-speech-target="transcript" 
+                  readonly
+                  class="input w-full h-20 text-sm mb-3"
+                  placeholder="Sage z.B.: 'Kniebeugen 100 Kilo 5 5 5'"></textarea>
+
+        <div data-speech-target="preview"></div>
+      </div>
+    </details>
+  <% end %>
+</div>
+
+<style>
+  details[open] summary svg {
+    transform: rotate(180deg);
+  }
+</style>

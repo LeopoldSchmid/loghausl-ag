@@ -1,0 +1,57 @@
+<div class="px-4 py-6 pb-24">
+  <div class="mb-6">
+    <%= link_to training_cycles_path, class: "inline-flex items-center text-sm font-medium", style: "color: var(--color-accent-primary);" do %>
+      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Zurück
+    <% end %>
+  </div>
+
+  <div class="mb-8">
+    <h1 class="text-2xl font-black mb-2">Programm Setup</h1>
+    <p class="text-sm text-gray-400">
+      Konfiguriere <%= @template.name %>
+    </p>
+  </div>
+
+  <%= form_with model: @training_cycle, local: true, class: "space-y-8" do |f| %>
+    <%= hidden_field_tag :program_template_id, @template.id %>
+
+    <div class="card">
+      <h3 class="font-bold mb-4">Allgemein</h3>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="label">Name des Zyklus</label>
+          <%= f.text_field :name, value: "#{@template.name} - Cycle 1", class: "input" %>
+        </div>
+
+        <div>
+          <label class="label">Startdatum</label>
+          <%= f.date_field :start_date, value: Date.today, class: "input" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="font-bold mb-4">Training Maxes (TM)</h3>
+      <p class="text-xs text-gray-400 mb-4">
+        Gib deine aktuellen Training Maxes ein (ca. 90% vom 1RM).
+      </p>
+
+      <div class="grid grid-cols-2 gap-4">
+        <% @training_maxes.each do |lift, weight| %>
+          <div>
+            <label class="label text-xs"><%= lift %> (kg)</label>
+            <input type="number" name="training_cycle[training_maxes][<%= lift %>]" value="<%= weight %>" class="input text-center font-mono" step="2.5">
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <%= f.button type: "submit", class: "btn btn-primary w-full" do %>
+      Programm starten 🚀
+    <% end %>
+  <% end %>
+</div>

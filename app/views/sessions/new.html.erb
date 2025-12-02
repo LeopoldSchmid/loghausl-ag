@@ -1,0 +1,64 @@
+<div class="min-h-screen flex items-center justify-center px-4 py-8">
+  <div class="w-full max-w-md">
+    <!-- Logo/Title -->
+    <div class="text-center mb-8">
+      <h1 class="text-5xl font-black mb-2" style="background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+        TripHausl
+      </h1>
+      <p class="text-sm" style="color: var(--color-text-secondary);">
+        Melde dich an und starte dein Training
+      </p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="card-elevated">
+      <%= form_with url: login_path, method: :post, class: "space-y-5" do |f| %>
+        <!-- Email Field -->
+        <div>
+          <label class="label">E-Mail</label>
+          <%= email_field_tag :email, nil, 
+              class: "input", 
+              placeholder: "deine@email.de",
+              autocomplete: "email",
+              required: true %>
+        </div>
+
+        <!-- Password Field -->
+        <div>
+          <label class="label">Passwort</label>
+          <%= password_field_tag :password, nil,
+              class: "input",
+              placeholder: "••••••••",
+              autocomplete: "current-password",
+              required: true %>
+        </div>
+
+        <!-- Submit Button -->
+        <%= button_tag type: "submit", class: "btn btn-primary w-full" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+          </svg>
+          Anmelden
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Signup Link -->
+    <div class="text-center mt-6">
+      <p class="text-sm" style="color: var(--color-text-secondary);">
+        Noch kein Account?
+        <%= link_to "Jetzt registrieren", signup_path, class: "font-semibold ml-1", style: "color: var(--color-accent-primary);" %>
+      </p>
+    </div>
+
+    <!-- Demo Credentials (remove in production) -->
+    <div class="card mt-6 text-center">
+      <p class="text-xs font-semibold mb-2" style="color: var(--color-text-secondary);">
+        Demo Account (für Testing)
+      </p>
+      <p class="text-xs font-mono" style="color: var(--color-text-secondary);">
+        demo@triphausl.de / password123
+      </p>
+    </div>
+  </div>
+</div>

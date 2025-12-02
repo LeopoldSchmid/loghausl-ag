@@ -1,0 +1,83 @@
+<div class="min-h-screen flex items-center justify-center px-4 py-8">
+  <div class="w-full max-w-md">
+    <!-- Logo/Title -->
+    <div class="text-center mb-8">
+      <h1 class="text-5xl font-black mb-2" style="background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+        TripHausl
+      </h1>
+      <p class="text-sm" style="color: var(--color-text-secondary);">
+        Erstelle deinen Account und leg los! 💪
+      </p>
+    </div>
+
+    <!-- Signup Form -->
+    <div class="card-elevated">
+      <%= form_with model: @user, url: signup_path, method: :post, class: "space-y-5" do |f| %>
+        <!-- Name Field -->
+        <div>
+          <label class="label">Name (optional)</label>
+          <%= f.text_field :name,
+              class: "input",
+              placeholder: "Dein Name",
+              autocomplete: "name" %>
+        </div>
+
+        <!-- Email Field -->
+        <div>
+          <label class="label">E-Mail</label>
+          <%= f.email_field :email,
+              class: "input",
+              placeholder: "deine@email.de",
+              autocomplete: "email",
+              required: true %>
+          <% if @user.errors[:email].any? %>
+            <p class="text-xs mt-1" style="color: var(--color-accent-danger);">
+              <%= @user.errors[:email].first %>
+            </p>
+          <% end %>
+        </div>
+
+        <!-- Password Field -->
+        <div>
+          <label class="label">Passwort</label>
+          <%= f.password_field :password,
+              class: "input",
+              placeholder: "Mindestens 8 Zeichen",
+              autocomplete: "new-password",
+              required: true %>
+          <% if @user.errors[:password].any? %>
+            <p class="text-xs mt-1" style="color: var(--color-accent-danger);">
+              <%= @user.errors[:password].first %>
+            </p>
+          <% end %>
+        </div>
+
+        <!-- Password Confirmation Field -->
+        <div>
+          <label class="label">Passwort bestätigen</label>
+          <%= f.password_field :password_confirmation,
+              class: "input",
+              placeholder: "••••••••",
+              autocomplete: "new-password",
+              required: true %>
+        </div>
+
+        <!-- Submit Button -->
+        <%= f.button type: "submit", class: "btn btn-success w-full" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+          </svg>
+          Account erstellen
+        <% end %>
+      <% end %>
+    </div>
+
+    <!-- Login Link -->
+    <div class="text-center mt-6">
+      <p class="text-sm" style="color: var(--color-text-secondary);">
+        Schon registriert?
+        <%= link_to "Jetzt anmelden", login_path, class: "font-semibold ml-1", style: "color: var(--color-accent-primary);" %>
+      </p>
+    </div>
+  </div>
+</div>

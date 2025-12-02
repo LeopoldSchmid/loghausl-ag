@@ -1,0 +1,75 @@
+<div class="px-4 py-6">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-6">
+    <div>
+      <h1 class="text-3xl font-black mb-1" style="background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+        Workout Log
+      </h1>
+      <p class="text-sm" style="color: var(--color-text-secondary);">
+        Deine Trainingshistorie
+      </p>
+    </div>
+    <%= link_to new_workout_log_path, class: "btn btn-primary btn-sm" do %>
+      <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+      </svg>
+      Start
+    <% end %>
+  </div>
+
+  <!-- Workout List -->
+  <div class="space-y-4">
+    <% @workout_logs.each do |log| %>
+      <%= link_to workout_log_path(log), class: "block" do %>
+        <div class="card hover:scale-[1.02] transition-transform">
+          <div class="flex justify-between items-start mb-2">
+            <div>
+              <h3 class="font-bold text-lg">
+                <%= log.performed_on.strftime("%d.%m.%Y") %>
+              </h3>
+              <p class="text-xs" style="color: var(--color-text-secondary);">
+                <%= log.started_at&.strftime("%H:%M") %> - <%= log.finished_at&.strftime("%H:%M") %>
+                <% if log.duration %>
+                  • <%= log.duration %> min
+                <% end %>
+              </p>
+            </div>
+            <% if log.finished_at %>
+              <span class="badge-success text-xs">Abgeschlossen</span>
+            <% else %>
+              <span class="badge-warning text-xs">Aktiv</span>
+            <% end %>
+          </div>
+          
+          <div class="text-sm mb-2" style="color: var(--color-text-secondary);">
+            <%= log.exercises_list.truncate(50) %>
+          </div>
+
+          <div class="flex gap-4 text-xs font-medium">
+            <div class="flex items-center">
+              <span class="mr-1">🏋️</span>
+              <%= log.total_volume.to_i %> kg
+            </div>
+            <div class="flex items-center">
+              <span class="mr-1">📊</span>
+              <%= log.total_sets %> Sets
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+
+    <% if @workout_logs.empty? %>
+      <div class="card-elevated text-center py-12">
+        <div class="text-4xl mb-3">📝</div>
+        <h3 class="text-lg font-bold mb-2">Keine Workouts gefunden</h3>
+        <p class="text-sm mb-4" style="color: var(--color-text-secondary);">
+          Starte dein erstes Training!
+        </p>
+        <%= link_to new_workout_log_path, class: "btn btn-primary" do %>
+          Workout starten
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

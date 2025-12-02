@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Generate Icons</title>
+</head>
+
+<body>
+    <canvas id="canvas" width="512" height="512"></canvas>
+    <div>
+        <a id="download512" download="icon-512.png">Download 512x512</a><br>
+        <a id="download192" download="icon-192.png">Download 192x192</a><br>
+        <a id="download32" download="icon.png">Download 32x32</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Gradient background
+        const gradient = ctx.createLinearGradient(0, 0, 512, 512);
+        gradient.addColorStop(0, '#667eea');
+        gradient.addColorStop(1, '#764ba2');
+
+        // Background with rounded corners
+        ctx.fillStyle = gradient;
+        roundRect(ctx, 0, 0, 512, 512, 80);
+        ctx.fill();
+
+        // Barbell
+        ctx.fillStyle = 'white';
+
+        // Bar
+        roundRect(ctx, 136, 248, 240, 16, 4);
+        ctx.fill();
+
+        // Left weights
+        roundRect(ctx, 116, 216, 20, 80, 4);
+        ctx.fill();
+        roundRect(ctx, 91, 206, 20, 100, 4);
+        ctx.fill();
+
+        // Right weights
+        roundRect(ctx, 376, 216, 20, 80, 4);
+        ctx.fill();
+        roundRect(ctx, 401, 206, 20, 100, 4);
+        ctx.fill();
+
+        // Text
+        ctx.font = 'bold 60px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('TripHausl', 256, 420);
+
+        // Generate downloads
+        document.getElementById('download512').href = canvas.toDataURL();
+
+        // 192x192
+        const canvas192 = document.createElement('canvas');
+        canvas192.width = 192;
+        canvas192.height = 192;
+        const ctx192 = canvas192.getContext('2d');
+        ctx192.drawImage(canvas, 0, 0, 192, 192);
+        document.getElementById('download192').href = canvas192.toDataURL();
+
+        // 32x32
+        const canvas32 = document.createElement('canvas');
+        canvas32.width = 32;
+        canvas32.height = 32;
+        const ctx32 = canvas32.getContext('2d');
+        ctx32.drawImage(canvas, 0, 0, 32, 32);
+        document.getElementById('download32').href = canvas32.toDataURL();
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        console.log('Icons ready! Right-click links to download.');
+    </script>
+</body>
+
+</html>

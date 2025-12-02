@@ -1,0 +1,218 @@
+<div class="px-4 py-8">
+  <!-- Hero Section with Gradient -->
+  <div class="mb-10">
+    <div class="text-center mb-10">
+      <div class="inline-block mb-4">
+        <h1 class="text-6xl font-black mb-2" style="background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+          TripHausl
+        </h1>
+      </div>
+      <% if logged_in? %>
+        <p class="text-lg font-medium mb-2" style="color: var(--color-text-primary);">
+          Hey <%= current_user.name || current_user.email.split('@').first %>! 👋
+        </p>
+        <p class="text-sm" style="color: var(--color-text-secondary);">
+          Bereit für dein nächstes Workout?
+        </p>
+      <% else %>
+        <p class="text-lg font-medium" style="color: var(--color-text-secondary);">
+          Dein moderner Trainingsbegleiter 💪
+        </p>
+      <% end %>
+    </div>
+
+    <% unless logged_in? %>
+      <!-- CTA for non-logged in users -->
+      <div class="card-elevated text-center mb-8">
+        <h2 class="text-xl font-bold mb-3">Starte jetzt kostenlos!</h2>
+        <p class="text-sm mb-4" style="color: var(--color-text-secondary);">
+          Tracke deine Workouts, erreiche deine Ziele
+        </p>
+        <div class="flex gap-3">
+          <%= link_to signup_path, class: "btn btn-success flex-1" do %>
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+            </svg>
+            Registrieren
+          <% end %>
+          <%= link_to login_path, class: "btn btn-secondary flex-1" do %>
+            Login
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Feature Cards with Gradients -->
+    <div class="space-y-4 mb-10">
+      <div class="card" style="border-color: rgba(99, 102, 241, 0.3);">
+        <div class="flex items-start gap-4">
+          <div class="text-4xl">🏋️</div>
+          <div class="flex-1">
+            <h3 class="text-lg font-bold mb-1">Intelligente Planung</h3>
+            <p class="text-sm" style="color: var(--color-text-secondary);">
+              5/3/1, Starting Strength oder custom Programme
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color: rgba(236, 72, 153, 0.3);">
+        <div class="flex items-start gap-4">
+          <div class="text-4xl">⚡</div>
+          <div class="flex-1">
+            <h3 class="text-lg font-bold mb-1">Schnelle Eingabe</h3>
+            <p class="text-sm" style="color: var(--color-text-secondary);">
+              Speech-to-Text & große Touch-Buttons
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color: rgba(79, 172, 254, 0.3);">
+        <div class="flex items-start gap-4">
+          <div class="text-4xl">📊</div>
+          <div class="flex-1">
+            <h3 class="text-lg font-bold mb-1">Progress Tracking</h3>
+            <p class="text-sm" style="color: var(--color-text-secondary);">
+              PRs visualisieren & Fortschritt analysieren
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <% if logged_in? %>
+    <!-- Quick Actions -->
+    <div class="mb-10">
+      <h2 class="text-xl font-bold mb-4">Quick Start</h2>
+      <div class="grid grid-cols-2 gap-3">
+        <%= button_to new_workout_log_path, method: :get, class: "btn btn-primary w-full" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+          </svg>
+          Log Workout
+        <% end %>
+        <%= link_to stats_path, class: "btn btn-secondary w-full" do %>
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+          View Stats
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="mb-10">
+      <h2 class="text-xl font-bold mb-4">Deine Stats</h2>
+      <div class="grid grid-cols-3 gap-3">
+        <div class="card text-center" style="border-color: rgba(99, 102, 241, 0.3);">
+          <div class="text-3xl font-black tabular-nums mb-1" style="background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+            <%= @max_squat.to_i %>
+          </div>
+          <div class="text-xs font-medium" style="color: var(--color-text-secondary);">kg Squat</div>
+        </div>
+        <div class="card text-center" style="border-color: rgba(236, 72, 153, 0.3);">
+          <div class="text-3xl font-black tabular-nums mb-1" style="background: var(--gradient-secondary); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+            <%= @workout_count %>
+          </div>
+          <div class="text-xs font-medium" style="color: var(--color-text-secondary);">Workouts</div>
+        </div>
+        <div class="card text-center" style="border-color: rgba(79, 172, 254, 0.3);">
+          <div class="text-3xl font-black tabular-nums mb-1" style="background: var(--gradient-success); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+            <%= @completion_rate %>%
+          </div>
+          <div class="text-xs font-medium" style="color: var(--color-text-secondary);">Complete</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Program -->
+    <% if @active_cycle %>
+      <div class="card-elevated mb-10">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold">Aktuelles Programm</h2>
+          <span class="badge-primary text-xs px-3 py-1">Woche <%= @active_cycle.current_week %></span>
+        </div>
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-medium"><%= @active_cycle.name %></span>
+            <span class="text-sm font-bold"><%= @active_cycle.progress %>%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" style="width: <%= @active_cycle.progress %>%; background: var(--gradient-primary);"></div>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <%= link_to training_cycle_path(@active_cycle), class: "btn btn-primary flex-1 text-sm" do %>
+            Weiter trainieren
+          <% end %>
+        </div>
+      </div>
+    <% else %>
+      <div class="card-elevated mb-10 text-center">
+        <h2 class="text-lg font-bold mb-2">Kein aktives Programm</h2>
+        <p class="text-sm mb-4" style="color: var(--color-text-secondary);">
+          Starte ein strukturiertes Training!
+        </p>
+        <%= link_to training_cycles_path, class: "btn btn-primary" do %>
+          Programm wählen
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <!-- Design System Preview -->
+  <div class="card mb-6">
+    <h3 class="text-sm font-bold mb-3">Design Elements</h3>
+    
+    <!-- Quick Input Demo -->
+    <div class="mb-4">
+      <p class="text-xs font-medium mb-2" style="color: var(--color-text-secondary);">Quick Input Buttons</p>
+      <div class="grid grid-cols-5 gap-2">
+        <button class="btn-quick text-sm">100</button>
+        <button class="btn-quick text-sm">105</button>
+        <button class="btn-quick btn-quick-selected text-sm">110</button>
+        <button class="btn-quick text-sm">115</button>
+        <button class="btn-quick text-sm">120</button>
+      </div>
+    </div>
+
+    <!-- Set Indicators -->
+    <div class="mb-4">
+      <p class="text-xs font-medium mb-2" style="color: var(--color-text-secondary);">Set Tracking</p>
+      <div class="flex gap-2">
+        <div class="set-indicator-complete text-xs">✓</div>
+        <div class="set-indicator-complete text-xs">✓</div>
+        <div class="set-indicator-active text-xs">3</div>
+        <div class="set-indicator text-xs">4</div>
+        <div class="set-indicator text-xs">5</div>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div>
+      <p class="text-xs font-medium mb-2" style="color: var(--color-text-secondary);">Status Badges</p>
+      <div class="flex flex-wrap gap-2">
+        <span class="badge-primary text-xs">Compound</span>
+        <span class="badge-success text-xs">PR! 🎉</span>
+        <span class="badge-warning text-xs">Deload</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status Card -->
+  <div class="card-elevated text-center">
+    <div class="text-2xl mb-2">🚀</div>
+    <h3 class="text-base font-bold mb-2">Phase 2 Complete!</h3>
+    <p class="text-sm mb-3" style="color: var(--color-text-secondary);">
+      Authentication system fully functional
+    </p>
+    <div class="flex flex-wrap gap-2 justify-center text-xs">
+      <span class="badge-success">Login/Signup</span>
+      <span class="badge-success">Sessions</span>
+      <span class="badge-success">Flash Messages</span>
+      <span class="badge-primary">User Model</span>
+    </div>
+  </div>
+</div>

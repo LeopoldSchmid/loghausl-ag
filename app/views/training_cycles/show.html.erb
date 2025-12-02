@@ -1,0 +1,74 @@
+<div class="px-4 py-6 pb-24">
+  <div class="mb-6">
+    <%= link_to training_cycles_path, class: "inline-flex items-center text-sm font-medium", style: "color: var(--color-accent-primary);" do %>
+      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Zurück zur Übersicht
+    <% end %>
+  </div>
+
+  <div class="flex justify-between items-start mb-8">
+    <div>
+      <h1 class="text-2xl font-black mb-1"><%= @training_cycle.name %></h1>
+      <p class="text-sm text-gray-400">
+        Woche <%= @training_cycle.current_week %> • <%= @training_cycle.program_template.name %>
+      </p>
+    </div>
+    <% if @training_cycle.active? %>
+      <span class="badge-success">Aktiv</span>
+    <% else %>
+      <span class="badge-secondary">Beendet</span>
+    <% end %>
+  </div>
+
+  <!-- Progress -->
+  <div class="card mb-8">
+    <div class="flex justify-between text-xs mb-2">
+      <span>Fortschritt</span>
+      <span><%= @training_cycle.progress %>%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-bar-fill" style="width: <%= @training_cycle.progress %>%; background: var(--gradient-primary);"></div>
+    </div>
+  </div>
+
+  <!-- Upcoming Workouts -->
+  <h2 class="text-lg font-bold mb-4">Nächste Workouts</h2>
+  <div class="space-y-4">
+    <% @upcoming_workouts.each do |workout| %>
+      <div class="card hover:scale-[1.02] transition-transform <%= 'border-l-4 border-l-blue-500' if workout.next_up? %>">
+        <div class="flex justify-between items-start mb-3">
+          <div>
+            <h3 class="font-bold"><%= workout.name %></h3>
+            <p class="text-xs text-gray-400">
+              <%= workout.scheduled_date.strftime("%A, %d.%m.") %>
+            </p>
+          </div>
+          <% if workout.next_up? %>
+            <span class="badge-primary text-xs">Nächstes</span>
+          <% end %>
+        </div>
+
+        <div class="space-y-2 mb-4">
+          <% workout.planned_sets.group_by(&:exercise).each do |exercise, sets| %>
+            <div class="text-sm flex justify-between border-b border-white/5 pb-1 last:border-0">
+              <span><%= exercise.name %></span>
+              <span class="font-mono text-gray-400">
+                <% top_set = sets.first %>
+                <%= top_set.sets %>x<%= top_set.reps %>
+                <% if top_set.weight_type == "percentage" %>
+                  @ <%= top_set.percentage.to_i %>%
+                <% end %>
+              </span>
+            </div>
+          <% end %>
+        </div>
+
+        <%= button_to new_workout_log_path, method: :get, params: { planned_workout_id: workout.id }, class: "btn btn-secondary w-full text-sm" do %>
+          Workout starten
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

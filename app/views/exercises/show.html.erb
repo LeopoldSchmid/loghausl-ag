@@ -1,0 +1,86 @@
+<div class="px-4 py-6">
+  <!-- Back Button -->
+  <div class="mb-6">
+    <%= link_to exercises_path, class: "inline-flex items-center text-sm font-medium", style: "color: var(--color-accent-primary);" do %>
+      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Zurück zu Übungen
+    <% end %>
+  </div>
+
+  <!-- Exercise Header -->
+  <div class="card-elevated mb-6">
+    <h1 class="text-2xl font-black mb-3"><%= @exercise.name %></h1>
+    
+    <div class="flex flex-wrap gap-2 mb-4">
+      <span class="badge-primary">
+        <%= @exercise.category.titleize %>
+      </span>
+      <% if @exercise.movement_pattern.present? %>
+        <span class="badge-secondary" style="background: rgba(236, 72, 153, 0.1); color: var(--color-accent-secondary); border-color: rgba(236, 72, 153, 0.2);">
+          <%= @exercise.movement_pattern.titleize %>
+        </span>
+      <% end %>
+    </div>
+
+    <% if @exercise.name_en.present? %>
+      <p class="text-sm mb-4" style="color: var(--color-text-secondary);">
+        English: <%= @exercise.name_en %>
+      </p>
+    <% end %>
+  </div>
+
+  <!-- Muscle Groups -->
+  <div class="card mb-4">
+    <h2 class="text-sm font-bold mb-3" style="color: var(--color-text-secondary);">
+      MUSKELGRUPPEN
+    </h2>
+    <div class="flex flex-wrap gap-2">
+      <% @exercise.muscle_groups.each do |muscle| %>
+        <span class="badge-success">
+          <%= muscle %>
+        </span>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Equipment -->
+  <div class="card mb-6">
+    <h2 class="text-sm font-bold mb-3" style="color: var(--color-text-secondary);">
+      EQUIPMENT
+    </h2>
+    <div class="flex flex-wrap gap-2">
+      <% @exercise.equipment.each do |equip| %>
+        <span class="badge-warning">
+          <%= equip %>
+        </span>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <% if logged_in? %>
+    <div class="space-y-3">
+      <button class="btn btn-primary w-full">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+        </svg>
+        Zu Workout hinzufügen
+      </button>
+      <button class="btn btn-secondary w-full">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        Verlauf anzeigen
+      </button>
+    </div>
+  <% else %>
+    <div class="card-elevated text-center">
+      <p class="text-sm mb-3" style="color: var(--color-text-secondary);">
+        Melde dich an, um diese Übung zu nutzen
+      </p>
+      <%= link_to "Jetzt anmelden", login_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>

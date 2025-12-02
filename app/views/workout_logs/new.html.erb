@@ -1,0 +1,31 @@
+<div class="px-4 py-6">
+  <div class="mb-6">
+    <%= link_to workout_logs_path, class: "inline-flex items-center text-sm font-medium", style: "color: var(--color-accent-primary);" do %>
+      <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      Zurück
+    <% end %>
+  </div>
+
+  <div class="card-elevated">
+    <h1 class="text-2xl font-black mb-6">Neues Workout</h1>
+
+    <%= form_with model: @workout_log, local: true, class: "space-y-6" do |f| %>
+      <%= f.hidden_field :planned_workout_id %>
+      <div>
+        <label class="label">Datum</label>
+        <%= f.date_field :performed_on, class: "input" %>
+      </div>
+
+      <div>
+        <label class="label">Notizen (optional)</label>
+        <%= f.text_area :notes, class: "input min-h-[100px]", placeholder: "Fokus heute: Technik..." %>
+      </div>
+
+      <%= f.button type: "submit", class: "btn btn-primary w-full" do %>
+        Workout starten 🚀
+      <% end %>
+    <% end %>
+  </div>
+</div>

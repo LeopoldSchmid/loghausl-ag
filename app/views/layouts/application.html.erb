@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Trip Hausl" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="application-name" content="TripHausl">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#3B82F6">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# PWA Manifest %>
+    <link rel="manifest" href="/manifest.json">
+
+    <%# Icons %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body class="pb-20">
+    <!-- Flash Messages -->
+    <% if flash.any? %>
+      <div class="fixed top-0 left-0 right-0 z-50 p-4 space-y-2 animate-slide-in">
+        <% flash.each do |type, message| %>
+          <div class="card-elevated <%= flash_class(type) %> flex items-center justify-between flash-message">
+            <span><%= message %></span>
+            <button onclick="this.parentElement.remove()" class="ml-4 text-xl">&times;</button>
+          </div>
+        <% end %>
+      </div>
+      <script>
+        // Auto-dismiss flash messages after 3 seconds
+        setTimeout(() => {
+          document.querySelectorAll('.flash-message').forEach(el => {
+            el.style.transition = 'opacity 0.3s, transform 0.3s';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(-20px)';
+            setTimeout(() => el.remove(), 300);
+          });
+        }, 3000);
+      </script>
+    <% end %>
+
+
+    <!-- PWA Controller & Prompts -->
+    <div data-controller="pwa">
+      <!-- Install Prompt -->
+      <div data-pwa-target="installPrompt" class="hidden fixed bottom-24 left-4 right-4 z-50 animate-slide-up">
+        <div class="card-elevated bg-gradient-to-r from-blue-500/20 to-purple-500/20 border-blue-500/30 p-4">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <h3 class="font-bold text-lg mb-1">📱 App installieren</h3>
+              <p class="text-sm text-gray-400">Installiere TripHausl für schnelleren Zugriff und Offline-Nutzung</p>
+            </div>
+            <div class="flex gap-2">
+              <button data-action="click->pwa#install" class="btn btn-primary btn-sm">
+                Installieren
+              </button>
+              <button onclick="this.closest('[data-pwa-target=installPrompt]').classList.add('hidden')" class="btn bg-white/10 btn-sm">
+                Später
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Update Prompt -->
+      <div data-pwa-target="updatePrompt" class="hidden fixed bottom-24 left-4 right-4 z-50 animate-slide-up">
+        <div class="card-elevated bg-gradient-to-r from-green-500/20 to-blue-500/20 border-green-500/30 p-4">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <h3 class="font-bold text-lg mb-1">🎉 Update verfügbar</h3>
+              <p class="text-sm text-gray-400">Eine neue Version von TripHausl ist verfügbar</p>
+            </div>
+            <button data-action="click->pwa#update" class="btn btn-success btn-sm">
+              Aktualisieren
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Online/Offline Indicator -->
+      <div id="online-indicator" class="fixed top-4 right-4 z-40">
+        <!-- Populated by PWA controller -->
+      </div>
+    </div>
+
+
+    <!-- Main Content -->
+    <main class="min-h-screen pb-20">
+      <%= yield %>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 border-t z-40" style="background-color: var(--color-surface); border-color: var(--color-border);">
+      <div class="flex items-center justify-around h-16">
+        <%= link_to root_path, class: "nav-bottom-item #{current_page?(root_path) ? 'active' : ''}" do %>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span class="text-xs mt-1">Home</span>
+        <% end %>
+
+        <%= link_to exercises_path, class: "nav-bottom-item #{current_page?(exercises_path) ? 'active' : ''}" do %>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+          <span class="text-xs mt-1">Übungen</span>
+        <% end %>
+
+        <%= link_to workout_logs_path, class: "nav-bottom-item #{current_page?(workout_logs_path) ? 'active' : ''}" do %>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+          </svg>
+          <span class="text-xs mt-1">Log</span>
+        <% end %>
+
+        <%= link_to training_cycles_path, class: "nav-bottom-item #{current_page?(training_cycles_path) ? 'active' : ''}" do %>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+          <span class="text-xs mt-1">Programme</span>
+        <% end %>
+
+        <% if logged_in? %>
+          <%= button_to logout_path, method: :delete, class: "nav-bottom-item", form: { style: "display: contents;" } do %>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+            </svg>
+            <span class="text-xs mt-1">Logout</span>
+          <% end %>
+        <% else %>
+          <%= link_to login_path, class: "nav-bottom-item" do %>
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+            </svg>
+            <span class="text-xs mt-1">Login</span>
+          <% end %>
+        <% end %>
+      </div>
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+de:
+  app_name: "TripHausl"
+  
+  # Navigation
+  nav:
+    dashboard: "Dashboard"
+    workouts: "Workouts"
+    programs: "Programme"
+    exercises: "Übungen"
+    profile: "Profil"
+    logout: "Abmelden"
+  
+  # Authentication
+  auth:
+    login: "Anmelden"
+    signup: "Registrieren"
+    email: "E-Mail"
+    password: "Passwort"
+    password_confirmation: "Passwort bestätigen"
+    remember_me: "Angemeldet bleiben"
+    forgot_password: "Passwort vergessen?"
+    
+  # Common
+  common:
+    save: "Speichern"
+    cancel: "Abbrechen"
+    delete: "Löschen"
+    edit: "Bearbeiten"
+    back: "Zurück"
+    confirm: "Bestätigen"
+    loading: "Lädt..."
+    
+  # Units
+  units:
+    kg: "kg"
+    lbs: "lbs"
+    reps: "Wdh"
+    sets: "Sätze"
+    
+  # Exercise categories
+  exercise:
+    categories:
+      compound: "Grundübung"
+      isolation: "Isolationsübung"
+      cardio: "Cardio"
+    movement_patterns:
+      push: "Drücken"
+      pull: "Ziehen"
+      hinge: "Hüftbeuge"
+      squat: "Kniebeuge"
+      lunge: "Ausfallschritt"
+      carry: "Tragen"
+      rotation: "Rotation"
+  
+  # Speech-to-Text
+  speech:
+    title: "Spracheingabe"
+    start_recording: "Aufnahme starten"
+    stop_recording: "Aufnahme stoppen"
+    listening: "Höre zu..."
+    transcript: "Transkript"
+    confidence: "Konfidenz"
+    save_sets: "Sets speichern"
+    retry: "Erneut versuchen"
+    not_supported: "Spracherkennung wird in diesem Browser nicht unterstützt"
+    example: "Sage z.B.: 'Kniebeugen 100 Kilo 5 5 5'"
+    tip: "Tipp: Sage Übung, Gewicht und Wiederholungen"
